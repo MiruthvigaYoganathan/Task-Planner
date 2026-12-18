@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dynamic Task Planner App with CRUD operations, inline editing, status filter badges, and localStorage persistence." />
+  <title>Dynamic Task Planner</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="planner-card" aria-labelledby="app-title">
+      <header class="planner-header">
+        <div>
+          <p class="eyebrow">Productivity Workspace</p>
+          <h1 id="app-title">Dynamic Task Planner</h1>
+        </div>
+        <button
+          type="button"
+          id="clear-completed-btn"
+          class="btn btn-ghost btn-sm"
+          hidden
+        >
+          Clear Completed
+        </button>
+      </header>
+
+      <!-- Create Task Form -->
+      <form id="task-form" class="task-form" novalidate>
+        <div class="input-row">
+          <label for="task-input" class="sr-only">New task description</label>
+          <input
+            type="text"
+            id="task-input"
+            name="task"
+            maxlength="140"
+            placeholder="Add a new task (e.g., Deploy portfolio to Vercel)..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary">Add Task</button>
+        </div>
+        <p id="input-error" class="input-error" role="alert" aria-live="polite"></p>
+      </form>
+
+      <!-- Filter Badges (Tab Navigation) -->
+      <nav class="filter-bar" aria-label="Filter tasks by status">
+        <div class="filter-tabs" role="tablist">
+          <button
+            type="button"
+            class="filter-tab is-active"
+            role="tab"
+            aria-selected="true"
+            data-filter="all"
+          >
+            All <span class="count-badge" id="count-all">0</span>
+          </button>
+          <button
+            type="button"
+            class="filter-tab"
+            role="tab"
+            aria-selected="false"
+            data-filter="pending"
+          >
+            Pending <span class="count-badge" id="count-pending">0</span>
+          </button>
+          <button
+            type="button"
+            class="filter-tab"
+            role="tab"
+            aria-selected="false"
+            data-filter="completed"
+          >
+            Completed <span class="count-badge" id="count-completed">0</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Task List (Event Delegation Target) -->
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+      <!-- Empty State -->
+      <p id="empty-state" class="empty-state" hidden>
+        No tasks in this view yet. Add a task above to get started!
+      </p>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
